@@ -1,0 +1,58 @@
+@model Tournament
+@{
+    ViewData["Title"] = "Матчі";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+    <div>
+        <h2 class="mb-0">Матчі турніру: @Model.Title</h2>
+        <div class="text-muted">Статус: @Model.Status</div>
+    </div>
+    @if (User.IsInRole("Admin"))
+    {
+        <form asp-action="Generate" method="post" class="d-flex gap-2">
+            <input type="hidden" name="tournamentId" value="@Model.Id" />
+            <input type="hidden" name="shuffle" value="true" />
+            <button class="btn btn-dark">Згенерувати сітку</button>
+        </form>
+    }
+</div>
+
+<div class="card shadow-sm border-0 rounded-4">
+    <div class="card-body p-4">
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>Раунд</th>
+                        <th>Матч</th>
+                        <th>Учасник 1</th>
+                        <th>Учасник 2</th>
+                        <th>Рахунок</th>
+                        <th>Статус</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var match in Model.Matches.OrderBy(m => m.RoundNumber).ThenBy(m => m.MatchNumber))
+                {
+                    <tr>
+                        <td>@match.RoundNumber</td>
+                        <td>#@match.MatchNumber</td>
+                        <td>@(match.Participant1?.Nickname ?? "BYE")</td>
+                        <td>@(match.Participant2?.Nickname ?? "BYE")</td>
+                        <td>@(match.Score1?.ToString() ?? "-") : @(match.Score2?.ToString() ?? "-")</td>
+                        <td>@match.Status</td>
+                        <td>
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <a asp-action="Edit" asp-route-id="@match.Id" class="btn btn-sm btn-outline-primary">Результат</a>
+                            }
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

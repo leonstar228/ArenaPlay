@@ -1,0 +1,57 @@
+@model TournamentFilterViewModel
+@{
+    ViewData["Title"] = "Турніри";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+    <h2 class="mb-0">Турніри</h2>
+    @if (User.IsInRole("Admin"))
+    {
+        <a asp-action="Create" class="btn btn-dark">Створити турнір</a>
+    }
+</div>
+
+<form method="get" class="card card-body shadow-sm border-0 rounded-4 mb-4">
+    <div class="row g-3">
+        <div class="col-md-6">
+            <input name="search" value="@Model.Search" class="form-control" placeholder="Пошук за назвою або описом" />
+        </div>
+        <div class="col-md-4">
+            <select name="status" class="form-select" asp-for="Status" asp-items="Html.GetEnumSelectList<TournamentStatus>()">
+                <option value="">Усі статуси</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <button class="btn btn-primary w-100">Фільтр</button>
+        </div>
+    </div>
+</form>
+
+<div class="row g-4">
+    @foreach (var item in Model.Tournaments)
+    {
+        <div class="col-lg-6">
+            <div class="card shadow-sm border-0 rounded-4 h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start gap-3">
+                        <div>
+                            <h4>@item.Title</h4>
+                            <p class="text-muted">@item.Description</p>
+                        </div>
+                        <span class="badge text-bg-dark">@item.Status</span>
+                    </div>
+                    <div class="small text-muted mb-3">
+                        <div>Початок: @item.StartDate.ToString("dd.MM.yyyy")</div>
+                        <div>Кінець: @item.EndDate.ToString("dd.MM.yyyy")</div>
+                        <div>Учасників: @item.Participants.Count / @item.MaxParticipants</div>
+                    </div>
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-outline-dark">Деталі</a>
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-outline-primary ms-2">Редагувати</a>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+</div>

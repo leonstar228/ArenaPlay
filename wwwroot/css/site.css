@@ -1,0 +1,15 @@
+body {
+    background: #f4f7fb;
+}
+
+.hero-card {
+    background: linear-gradient(135deg, #111827, #374151, #4f46e5);
+}
+
+.card {
+    border-radius: 1.25rem;
+}
+
+.table > :not(caption) > * > * {
+    padding: 0.9rem 0.75rem;
+}

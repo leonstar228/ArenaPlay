@@ -1,0 +1,32 @@
+@model Match
+@{
+    ViewData["Title"] = "Редагувати матч";
+}
+
+<div class="card shadow-sm border-0 rounded-4">
+    <div class="card-body p-4">
+        <h2 class="mb-4">Ввести результат матчу</h2>
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+        <form method="post">
+            <div class="mb-3 fs-5">
+                <strong>@(Model.Participant1?.Nickname ?? "BYE")</strong>
+                <span class="mx-2">vs</span>
+                <strong>@(Model.Participant2?.Nickname ?? "BYE")</strong>
+            </div>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label">Рахунок 1</label>
+                    <input name="score1" type="number" class="form-control" min="0" required />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Рахунок 2</label>
+                    <input name="score2" type="number" class="form-control" min="0" required />
+                </div>
+            </div>
+            <div class="mt-4 d-flex gap-2">
+                <button class="btn btn-dark">Зберегти</button>
+                <a asp-action="Index" asp-route-tournamentId="@Model.TournamentId" class="btn btn-outline-secondary">Назад</a>
+            </div>
+        </form>
+    </div>
+</div>

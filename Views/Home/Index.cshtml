@@ -1,0 +1,42 @@
+@{
+    ViewData["Title"] = "Головна";
+}
+
+<div class="hero-card p-5 rounded-4 mb-4 text-white">
+    <h1 class="display-5 fw-bold">ArenaPlay</h1>
+    <p class="lead mb-4">Платформа для організації турнірів, управління матчами та перегляду статистики учасників.</p>
+    <div class="d-flex gap-2 flex-wrap">
+        <a asp-controller="Tournaments" asp-action="Index" class="btn btn-light btn-lg">Переглянути турніри</a>
+        @if (User.IsInRole("Admin"))
+        {
+            <a asp-controller="Dashboard" asp-action="Index" class="btn btn-warning btn-lg">Відкрити дашборд</a>
+        }
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0 rounded-4">
+            <div class="card-body">
+                <h4>Турніри</h4>
+                <p>Створення, редагування, фільтрація та перегляд деталей турніру.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0 rounded-4">
+            <div class="card-body">
+                <h4>Сітка матчів</h4>
+                <p>Автоматична генерація сітки з можливістю рандомного посіву учасників.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0 rounded-4">
+            <div class="card-body">
+                <h4>Статистика</h4>
+                <p>Особистий кабінет з турнірами, перемогами, поразками та очками.</p>
+            </div>
+        </div>
+    </div>
+</div>

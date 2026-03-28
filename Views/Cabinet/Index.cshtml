@@ -1,0 +1,42 @@
+@model CabinetViewModel
+@{
+    ViewData["Title"] = "Мій кабінет";
+}
+
+<h2 class="mb-4">Мій кабінет</h2>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-4"><div class="card shadow-sm border-0 rounded-4"><div class="card-body"><h5>Користувач</h5><div>@Model.FullName</div><div class="text-muted">@Model.Nickname</div></div></div></div>
+    <div class="col-md-4"><div class="card shadow-sm border-0 rounded-4"><div class="card-body"><h5>Турнірів</h5><div class="display-6">@Model.TournamentsCount</div></div></div></div>
+    <div class="col-md-2"><div class="card shadow-sm border-0 rounded-4"><div class="card-body"><h5>Wins</h5><div class="display-6">@Model.Wins</div></div></div></div>
+    <div class="col-md-2"><div class="card shadow-sm border-0 rounded-4"><div class="card-body"><h5>Losses</h5><div class="display-6">@Model.Losses</div></div></div></div>
+</div>
+
+<div class="card shadow-sm border-0 rounded-4">
+    <div class="card-body p-4">
+        <h4 class="mb-3">Мої участі</h4>
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Турнір</th>
+                    <th>Нікнейм</th>
+                    <th>Wins</th>
+                    <th>Losses</th>
+                    <th>Points</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var item in Model.Participations)
+            {
+                <tr>
+                    <td>@item.Tournament?.Title</td>
+                    <td>@item.Nickname</td>
+                    <td>@item.Wins</td>
+                    <td>@item.Losses</td>
+                    <td>@item.PointsScored</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

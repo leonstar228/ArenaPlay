@@ -1,0 +1,73 @@
+@model Tournament
+@{
+    ViewData["Title"] = "Деталі турніру";
+}
+
+<div class="card shadow-sm border-0 rounded-4 mb-4">
+    <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+            <div>
+                <h2>@Model.Title</h2>
+                <p class="text-muted">@Model.Description</p>
+            </div>
+            <span class="badge text-bg-dark fs-6">@Model.Status</span>
+        </div>
+        <div class="row mt-3">
+            <div class="col-md-4"><strong>Початок:</strong> @Model.StartDate.ToString("dd.MM.yyyy")</div>
+            <div class="col-md-4"><strong>Кінець:</strong> @Model.EndDate.ToString("dd.MM.yyyy")</div>
+            <div class="col-md-4"><strong>Ліміт:</strong> @Model.Participants.Count / @Model.MaxParticipants</div>
+        </div>
+        <div class="mt-4 d-flex gap-2 flex-wrap">
+            <a asp-controller="Matches" asp-action="Index" asp-route-tournamentId="@Model.Id" class="btn btn-dark">Матчі</a>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <button class="btn btn-primary" type="button" data-bs-toggle="collapse" data-bs-target="#regBox">Зареєструватися</button>
+            }
+        </div>
+
+        <div class="collapse mt-3" id="regBox">
+            <form asp-action="Register" method="post" class="card card-body bg-light border-0 rounded-4">
+                <input type="hidden" name="tournamentId" value="@Model.Id" />
+                <div class="row g-2">
+                    <div class="col-md-8">
+                        <input type="text" name="nickname" class="form-control" placeholder="Ваш нікнейм" />
+                    </div>
+                    <div class="col-md-4">
+                        <button class="btn btn-success w-100">Підтвердити</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm border-0 rounded-4">
+    <div class="card-body p-4">
+        <h4 class="mb-3">Учасники</h4>
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Нікнейм</th>
+                        <th>Користувач</th>
+                        <th>Перемоги</th>
+                        <th>Поразки</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var p in Model.Participants.OrderBy(x => x.Nickname))
+                {
+                    <tr>
+                        <td>@p.Id</td>
+                        <td>@p.Nickname</td>
+                        <td>@(p.User?.FullName ?? p.User?.Email)</td>
+                        <td>@p.Wins</td>
+                        <td>@p.Losses</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
